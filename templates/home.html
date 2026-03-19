@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Health Clinic Queue Manager</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 700px; margin: auto; }
+        .card { background-color: #f7f7f7; padding: 15px; border-radius: 8px; margin-bottom: 12px; }
+        .empty { color: #888; }
+        button { margin-top: 10px; padding: 8px 14px; border: none; border-radius: 4px; background: #007bff; color: #fff; cursor: pointer; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        a { text-decoration: none; margin-right: 12px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Health Clinic Queue Manager</h1>
+    <p>Total patients served today: <strong>{{ total_served }}</strong></p>
+    <p>Current queue length: <strong>{{ patients|length }}</strong></p>
+
+    <div>
+        <a href="{{ url_for('add_patient') }}"><button>Add Patient</button></a>
+        <form action="{{ url_for('serve_patient') }}" method="post" style="display:inline-block;">
+            <button type="submit" {% if not patients %}disabled{% endif %}>Serve Next Patient</button>
+        </form>
+    </div>
+
+    {% if patients %}
+        {% for patient in patients %}
+            <div class="card">
+                <div><strong>Name:</strong> {{ patient.name }}</div>
+                <div><strong>Age:</strong> {{ patient.age }}</div>
+                <div><strong>Arrival:</strong> {{ patient.arrival_time }}</div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="empty">No patients in queue. Add a patient to start the queue.</p>
+    {% endif %}
+</div>
+</body>
+</html>
